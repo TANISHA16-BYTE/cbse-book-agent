@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <rect width="600" height="600" fill="#1b1216"/>
+  <!-- Top Row: Reject -->
+  <g transform="translate(10, 10)">
+    <!-- Drake Reject Box -->
+    <rect width="260" height="280" rx="16" fill="#f38ba8" fill-opacity="0.2" stroke="#f38ba8" stroke-width="3"/>
+    <circle cx="130" cy="120" r="50" fill="#c48a58"/>
+    <path d="M80 130 Q130 50 180 130" fill="#2d1c10"/>
+    <line x1="100" y1="125" x2="120" y2="135" stroke="#2d1c10" stroke-width="5" stroke-linecap="round"/>
+    <line x1="160" y1="125" x2="140" y2="135" stroke="#2d1c10" stroke-width="5" stroke-linecap="round"/>
+    <path d="M115 155 Q130 145 145 155" stroke="#2d1c10" stroke-width="4" fill="none"/>
+    <!-- Hand pushing away -->
+    <rect x="175" y="130" width="45" height="30" rx="8" fill="#c48a58" transform="rotate(-25 175 130)"/>
+    <text x="130" y="250" fill="#f38ba8" font-family="Impact, sans-serif" font-size="28" text-anchor="middle">NAAH ✋</text>
+    <!-- Right side text -->
+    <g transform="translate(270, 0)">
+      <rect width="310" height="280" rx="16" fill="#fffdf8" stroke="#e3d6c6" stroke-width="2"/>
+      <text x="155" y="120" fill="#6e1f3d" font-family="system-ui, sans-serif" font-size="20" font-weight="900" text-anchor="middle">Pura Saal Daily</text>
+      <text x="155" y="155" fill="#3b1023" font-family="system-ui, sans-serif" font-size="20" font-weight="900" text-anchor="middle">1 Ghanta NCERT Padhna</text>
+      <text x="155" y="200" fill="#a17b58" font-family="system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">(“Kal se pakka start karunga”)</text>
+    </g>
+  </g>
+  <!-- Bottom Row: Approve -->
+  <g transform="translate(10, 310)">
+    <rect width="260" height="280" rx="16" fill="#a6e3a1" fill-opacity="0.2" stroke="#a6e3a1" stroke-width="3"/>
+    <circle cx="130" cy="120" r="50" fill="#c48a58"/>
+    <path d="M80 130 Q130 50 180 130" fill="#2d1c10"/>
+    <ellipse cx="115" cy="120" rx="5" ry="3" fill="#2d1c10"/>
+    <ellipse cx="145" cy="120" rx="5" ry="3" fill="#2d1c10"/>
+    <path d="M115 145 Q130 165 145 145" stroke="#2d1c10" stroke-width="4" fill="none"/>
+    <!-- Pointing Finger -->
+    <rect x="175" y="110" width="50" height="20" rx="8" fill="#c48a58" transform="rotate(15 175 110)"/>
+    <text x="130" y="250" fill="#a6e3a1" font-family="Impact, sans-serif" font-size="28" text-anchor="middle">YES SIR 👉</text>
+    <!-- Right side text -->
+    <g transform="translate(270, 0)">
+      <rect width="310" height="280" rx="16" fill="#3b1023" stroke="#6e1f3d" stroke-width="2"/>
+      <text x="155" y="110" fill="#ffd166" font-family="system-ui, sans-serif" font-size="19" font-weight="900" text-anchor="middle">Exam Se 1 Raat Pehle</text>
+      <text x="155" y="145" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="900" text-anchor="middle">Book Agent PYQs</text>
+      <text x="155" y="180" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="900" text-anchor="middle">Ko 2x Speed Pe Ratna</text>
+      <text x="155" y="225" fill="#f4d9b7" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">“Boards are coming. Panic optional!”</text>
+    </g>
+  </g>
+</svg>

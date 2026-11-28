@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <rect width="600" height="600" fill="#150f14"/>
+  <!-- Panel 1: Me trying to sleep -->
+  <g transform="translate(15, 15)">
+    <rect width="275" height="275" rx="16" fill="#231720" stroke="#6e1f3d" stroke-width="2"/>
+    <!-- Sleeping face -->
+    <circle cx="137" cy="120" r="60" fill="#fcdbb2"/>
+    <path d="M95 125 Q115 135 135 125" stroke="#2d1c10" stroke-width="4" fill="none"/>
+    <path d="M140 125 Q160 135 180 125" stroke="#2d1c10" stroke-width="4" fill="none"/>
+    <rect x="15" y="210" width="245" height="50" rx="8" fill="#000000dd"/>
+    <text x="137" y="240" fill="#fff" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Me at 3:00 AM: 😴</text>
+  </g>
+  <!-- Panel 2: Brain whispering -->
+  <g transform="translate(310, 15)">
+    <rect width="275" height="275" rx="16" fill="#2d1d2b" stroke="#d9bc98" stroke-width="2"/>
+    <!-- Brain character -->
+    <ellipse cx="137" cy="115" rx="65" ry="50" fill="#ff99c8"/>
+    <path d="M85 115 Q137 80 190 115" stroke="#d63384" stroke-width="5" fill="none"/>
+    <circle cx="115" cy="115" r="8" fill="#2d1c10"/>
+    <circle cx="160" cy="115" r="8" fill="#2d1c10"/>
+    <rect x="15" y="195" width="245" height="70" rx="8" fill="#000000dd"/>
+    <text x="137" y="222" fill="#ffd166" font-family="system-ui, sans-serif" font-size="13" font-weight="900" text-anchor="middle">Brain: “Suno... agar Science mein</text>
+    <text x="137" y="242" fill="#ffd166" font-family="system-ui, sans-serif" font-size="13" font-weight="900" text-anchor="middle">reaction balance nahi ki,</text>
+    <text x="137" y="260" fill="#ff4d4d" font-family="system-ui, sans-serif" font-size="12" font-weight="900" text-anchor="middle">toh zero milega kya?”</text>
+  </g>
+  <!-- Bottom panel: Wide eyes in panic -->
+  <g transform="translate(15, 305)">
+    <rect width="570" height="280" rx="16" fill="#1b0f16" stroke="#6e1f3d" stroke-width="3"/>
+    <circle cx="285" cy="120" r="70" fill="#fcdbb2"/>
+    <ellipse cx="255" cy="115" rx="20" ry="24" fill="#ffffff" stroke="#000" stroke-width="2"/>
+    <circle cx="255" cy="115" r="8" fill="#000000"/>
+    <ellipse cx="315" cy="115" rx="20" ry="24" fill="#ffffff" stroke="#000" stroke-width="2"/>
+    <circle cx="315" cy="115" r="8" fill="#000000"/>
+    <line x1="265" y1="165" x2="305" y2="165" stroke="#78350f" stroke-width="4"/>
+    <rect x="30" y="215" width="510" height="50" rx="10" fill="#000000ee"/>
+    <text x="285" y="248" fill="#ffd166" font-family="Impact, sans-serif" font-size="22" text-anchor="middle">ME AT 3:01 AM ON GOOGLE SEARCHING STEP MARKS 😭</text>
+  </g>
+</svg>

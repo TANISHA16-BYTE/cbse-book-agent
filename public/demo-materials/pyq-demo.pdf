@@ -1,0 +1,161 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2257 >>
+stream
+BT
+/F2 15 Tf
+45 745 Td
+(10 Years of PYQs — Demo Sampler) Tj
+/F1 9 Tf
+0 -18 Td
+(CBSE Class 10 · Sample Chapter-Wise Questions) Tj
+0 -10 Td
+(____________________________________________________________________________________) Tj
+/F2 10.5 Tf
+45 700 Td
+(BOOK AGENT: CBSE CLASS 10 PYQ PRACTICE SAMPLER \(DEMO\)) Tj
+/F1 9.5 Tf
+45 686 Td
+(Notice: Demonstration material. Original practice questions formatted in CBSE board style.) Tj
+/F1 8.5 Tf
+45 674 Td
+(This sampler illustrates how Book Agent organizes 10 years of topic-wise previous year questions.) Tj
+/F2 10.5 Tf
+45 657 Td
+(SECTION A: MATHEMATICS \(STANDARD & BASIC\)) Tj
+/F1 8.5 Tf
+45 645 Td
+(Q1. Real Numbers [3 Marks]: Prove that sqrt\(5\) is an irrational number.) Tj
+/F1 8.5 Tf
+45 633 Td
+(   Solution Hint: Assume sqrt\(5\) = a/b where a and b are co-prime integers \(b != 0\).) Tj
+/F1 8.5 Tf
+45 621 Td
+(   Squaring both sides gives 5b^2 = a^2. Hence 5 divides a. Substitute a = 5c to find 5 divides b.) Tj
+/F1 8.5 Tf
+45 609 Td
+(   This contradicts co-primality. Therefore sqrt\(5\) is irrational.) Tj
+/F1 8.5 Tf
+45 597 Td
+() Tj
+/F1 8.5 Tf
+45 585 Td
+(Q2. Quadratic Equations [4 Marks]: Find the roots of 2x^2 - 7x + 3 = 0 using the quadratic formula.) Tj
+/F1 8.5 Tf
+45 573 Td
+(   Solution Hint: Discriminant D = b^2 - 4ac = \(-7\)^2 - 4\(2\)\(3\) = 49 - 24 = 25 > 0.) Tj
+/F1 8.5 Tf
+45 561 Td
+(   Roots: x = \(-\(-7\) +/- sqrt\(25\)\) / \(2 * 2\) = \(7 +/- 5\) / 4. Thus x = 3 or x = 1/2.) Tj
+/F1 8.5 Tf
+45 549 Td
+() Tj
+/F2 10.5 Tf
+45 532 Td
+(SECTION B: SCIENCE \(PHYSICS & CHEMISTRY\)) Tj
+/F1 8.5 Tf
+45 520 Td
+(Q3. Light - Reflection & Refraction [3 Marks]: State Snell's law of refraction.) Tj
+/F1 8.5 Tf
+45 508 Td
+(   Key Point: The ratio of sine of angle of incidence to sine of angle of refraction is constant) Tj
+/F1 8.5 Tf
+45 496 Td
+(   for a given pair of media: sin\(i\) / sin\(r\) = n \(refractive index of medium 2 with respect to 1\).) Tj
+/F1 8.5 Tf
+45 484 Td
+() Tj
+/F1 8.5 Tf
+45 472 Td
+(Q4. Chemical Reactions & Equations [2 Marks]: Balance Fe + H2O -> Fe3O4 + H2.) Tj
+/F1 8.5 Tf
+45 460 Td
+(   Balanced Equation: 3Fe\(s\) + 4H2O\(g\) -> Fe3O4\(s\) + 4H2\(g\).) Tj
+/F1 7.5 Tf
+45 32 Td
+(BOOK AGENT DEMO EDITION - FOR DEMONSTRATION & TESTING ONLY - NOT AN OFFICIAL CBSE PUBLICATION) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1286 >>
+stream
+BT
+/F2 15 Tf
+45 745 Td
+(10 Years of PYQs — Demo Sampler) Tj
+/F1 9 Tf
+0 -18 Td
+(CBSE Class 10 · Sample Chapter-Wise Questions) Tj
+0 -10 Td
+(____________________________________________________________________________________) Tj
+/F2 10.5 Tf
+45 700 Td
+(SECTION C: SOCIAL SCIENCE \(DEMOCRACY & RESOURCES\)) Tj
+/F1 8.5 Tf
+45 688 Td
+(Q5. Geography - Water Resources [3 Marks]: Explain any three traditional rainwater harvesting systems.) Tj
+/F1 8.5 Tf
+45 676 Td
+(   1. Guls and Kuls: Diversion channels built in Western Himalayas for agriculture.) Tj
+/F1 8.5 Tf
+45 664 Td
+(   2. Khadins and Johads: Rain-fed storage structures in arid Rajasthan.) Tj
+/F1 8.5 Tf
+45 652 Td
+(   3. Rooftop rainwater harvesting: Commonly used in Shillong and Tamil Nadu.) Tj
+/F1 8.5 Tf
+45 640 Td
+() Tj
+/F2 10.5 Tf
+45 623 Td
+(STUDY TIP FROM BOOK AGENT) Tj
+/F1 9.5 Tf
+45 609 Td
+("Exam patterns matter more than random dumps. Solve step-by-step with clean presentation.") Tj
+/F1 8.5 Tf
+45 597 Td
+(Full Book Agent 10-Year PYQ collection includes chapter-wise categorization, step marking,) Tj
+/F1 8.5 Tf
+45 585 Td
+(and recurring board questions across Math, Science, and Social Science.) Tj
+/F1 7.5 Tf
+45 32 Td
+(BOOK AGENT DEMO EDITION - FOR DEMONSTRATION & TESTING ONLY - NOT AN OFFICIAL CBSE PUBLICATION) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000002574 00000 n 
+0000000266 00000 n 
+0000004047 00000 n 
+0000002710 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+4183
+%%EOF

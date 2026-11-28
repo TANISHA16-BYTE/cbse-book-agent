@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <rect width="600" height="600" fill="#1b1216"/>
+  <!-- Top setup -->
+  <rect x="20" y="20" width="560" height="110" rx="16" fill="#fffdf8" stroke="#d9bc98" stroke-width="3"/>
+  <text x="40" y="55" fill="#286746" font-family="system-ui, sans-serif" font-size="17" font-weight="900">MATHS TEACHER: “Paper bohot easy standard ka banaya hai.”</text>
+  <text x="40" y="95" fill="#8b4560" font-family="system-ui, sans-serif" font-size="17" font-weight="900">QUESTION 34 (SECTION D - 5 MARKS):</text>
+  <text x="40" y="118" fill="#3b1023" font-family="system-ui, sans-serif" font-size="13" font-weight="600">“Find volume of frustum if radius is imaginary root of x² + 4 = 0”</text>
+  <!-- Meme illustration area -->
+  <g transform="translate(30, 150)">
+    <rect width="540" height="420" rx="20" fill="#291621" stroke="#6e1f3d" stroke-width="3"/>
+    <!-- Mr Bean Head looking sideways in horror -->
+    <ellipse cx="270" cy="250" rx="110" ry="130" fill="#fcdbb2"/>
+    <path d="M165 210 Q270 120 375 210" fill="#2d1c10"/>
+    <!-- Huge popping eyes staring at neighbor -->
+    <ellipse cx="220" cy="240" rx="35" ry="40" fill="#ffffff" stroke="#2d1c10" stroke-width="3"/>
+    <circle cx="205" cy="240" r="14" fill="#000000"/>
+    <ellipse cx="320" cy="240" rx="35" ry="40" fill="#ffffff" stroke="#2d1c10" stroke-width="3"/>
+    <circle cx="305" cy="240" r="14" fill="#000000"/>
+    <!-- Sweating drops -->
+    <path d="M375 220 Q365 250 375 260 Q385 250 375 220" fill="#38b6ff"/>
+    <!-- Twisted mouth -->
+    <path d="M230 320 Q270 300 310 325" stroke="#5a2212" stroke-width="6" fill="none"/>
+    <!-- Bottom caption text -->
+    <rect x="20" y="345" width="500" height="55" rx="12" fill="#000000ee"/>
+    <text x="270" y="380" fill="#ff4d4d" font-family="Impact, sans-serif" font-size="22" text-anchor="middle">ME STARING AT BENCHMATES ANSWER SHEET 💀</text>
+  </g>
+</svg>

@@ -1,0 +1,693 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check,
+  CheckCircle2, ChevronDown, Clock3, GraduationCap,
+  Menu, Minus, Plus, ShieldCheck, ShoppingBag, Sparkles,
+  Target, X, Zap, FileText, LockKeyhole, Heart,
+} from "lucide-react";
+
+type Product = {
+  id: string;
+  number: string;
+  title: string;
+  short: string;
+  description: string;
+  price: number;
+  label: string;
+  icon: typeof BookOpen;
+  gradient: string;
+  accent: string;
+  pages: string;
+  details: string[];
+  sample: string[];
+};
+
+const PRODUCTS: Product[] = [
+  {
+    id: "pyq",
+    number: "01",
+    title: "10 Years of PYQs",
+    short: "Past papers. Present confidence.",
+    description: "Chapter-wise previous year questions organised for smarter practice.",
+    price: 59,
+    label: "THE FOUNDATION",
+    icon: BookOpen,
+    gradient: "linear-gradient(145deg,#3b1023,#742b4b)",
+    accent: "#f1d7b8",
+    pages: "Subject-wise collection",
+    details: ["Chapter-wise question organisation", "Year references wherever verified", "Solutions wherever available", "Designed for focused practice"],
+    sample: ["Real exam patterns matter more than random question dumps.", "Practise by chapter, then revise the topics you find difficult.", "Question references will be checked against authentic papers."],
+  },
+  {
+    id: "repeated",
+    number: "02",
+    title: "Most Repeated Topics",
+    short: "Spot the patterns. Study smarter.",
+    description: "A priority-based guide to topics that recur across available papers.",
+    price: 49,
+    label: "THE PATTERN SPOTTER",
+    icon: Target,
+    gradient: "linear-gradient(145deg,#334b48,#56766b)",
+    accent: "#e8e7c9",
+    pages: "Chapter-wise priority guide",
+    details: ["Topic-wise organisation", "Revision priority indicators", "Easy-to-follow explanations", "No guaranteed-question claims"],
+    sample: ["Repeated does not mean guaranteed.", "Use topic frequency as a revision aid, not a prediction.", "Give extra attention to concepts you have not mastered."],
+  },
+  {
+    id: "important",
+    number: "03",
+    title: "Important Questions",
+    short: "Practice with a purpose.",
+    description: "A focused collection of board-oriented practice questions.",
+    price: 39,
+    label: "THE PRACTICE PARTNER",
+    icon: Zap,
+    gradient: "linear-gradient(145deg,#34456b,#526c9b)",
+    accent: "#e4e9f5",
+    pages: "Chapter-wise question bank",
+    details: ["Focused practice collection", "Board-oriented question formats", "Chapter-wise arrangement", "Useful for revision sessions"],
+    sample: ["Attempt the question before checking the solution.", "Mark concepts that need another revision.", "Use this collection alongside your prescribed textbook."],
+  },
+  {
+    id: "guide",
+    number: "04",
+    title: "Board Exam Guide",
+    short: "A plan for the final stretch.",
+    description: "Revision strategy, checklists and time-management guidance.",
+    price: 39,
+    label: "THE GAME PLAN",
+    icon: GraduationCap,
+    gradient: "linear-gradient(145deg,#8a6544,#b18b63)",
+    accent: "#fff0d8",
+    pages: "Revision planner",
+    details: ["Smart revision framework", "Preparation checklist", "Time-management suggestions", "Last-minute revision planner"],
+    sample: ["Plan realistic study sessions.", "Keep time for practice and revision.", "Track progress without comparing your journey with others."],
+  },
+];
+
+const FAQS = [
+  {
+    q: "What is included in the Book Agent bundle?",
+    a: "The bundle is designed around four digital resources: 10 Years of PYQs, Most Repeated Topics, Important Questions and a Board Exam Preparation Guide.",
+  },
+  {
+    q: "Is this made for CBSE Class 10?",
+    a: "Yes. The planned study kit is specifically designed for CBSE Class 10 board preparation.",
+  },
+  {
+    q: "How will I receive my PDFs?",
+    a: "After a verified successful payment, your purchased materials will be made available in your account dashboard and through a confirmation email.",
+  },
+  {
+    q: "Can I access my PDFs again?",
+    a: "The intended service includes an account library where eligible purchases can be accessed again. Access is tied to your account.",
+  },
+  {
+    q: "Is payment secure?",
+    a: "Payments will be processed through a supported payment gateway. Book Agent will verify payment status on the server before unlocking any files.",
+  },
+  {
+    q: "What if my payment fails?",
+    a: "A failed or unverified payment will not unlock downloads. You can check the order status and contact support if money was debited but the order was not confirmed.",
+  },
+  {
+    q: "Are the questions guaranteed to appear in the exam?",
+    a: "No. Past patterns and important questions are revision aids, not guarantees or predictions of future board papers.",
+  },
+];
+
+const money = (n: number) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(n);
+
+export default function BookAgentStorefront() {
+  const router = useRouter();
+  const [showMemeDrawer, setShowMemeDrawer] = useState(false);
+
+  const class10Memes = [
+    {
+      id: "revision",
+      src: "/memes/last-minute-revision.jpg",
+      alt: "A cat taking a relaxed study break",
+      tag: "NIGHT BEFORE EXAM",
+      caption: "Bas ek chapter aur… famous last words. 😭",
+    },
+    {
+      id: "maths",
+      src: "/memes/maths-exam.jpg",
+      alt: "A dog looking ready for exam day",
+      tag: "MATHS MOMENT",
+      caption: "When question two looks like it came from another syllabus. 😂",
+    },
+    {
+      id: "science",
+      src: "/memes/science-practical.jpg",
+      alt: "A cheerful dog portrait for a study break",
+      tag: "SCIENCE DRAMA",
+      caption: "Theory mein full marks. Practical mein plot twist.",
+    },
+    {
+      id: "boards",
+      src: "/memes/boards-over.jpg",
+      alt: "A young student enjoying a break",
+      tag: "AFTER THE BOARDS",
+      caption: "Finally free. Ab free time mein kya karna hai? 🤡",
+    },
+  ];
+
+  const renderClass10Memes = () => (
+    <div className="grid snap-y snap-mandatory gap-2.5">
+      {class10Memes.map((meme, index) => (
+        <article
+          key={meme.id}
+          className="group snap-start overflow-hidden rounded-xl border border-[#ead9ca] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div className="flex items-center justify-between gap-2 bg-[#fbf3e9] px-3 py-2.5">
+            <span className="text-[9px] font-extrabold tracking-[.13em] text-[#8b4560]">
+              {meme.tag}
+            </span>
+            <span className="text-[9px] font-bold text-[#b18b63]">
+              0{index + 1} / 04
+            </span>
+          </div>
+          <Image
+            src={meme.src}
+            alt={meme.alt}
+            width={800}
+            height={1000}
+            sizes="(max-width: 767px) 85vw, (max-width: 1439px) 310px, 220px"
+            className="block aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.035]"
+          />
+          <div className="p-3.5">
+            <p className="text-xs font-bold leading-5 text-[#4b2635]">
+              {meme.caption}
+            </p>
+            <p className="mt-2 text-[9px] font-semibold uppercase tracking-[.12em] text-[#a18478]">
+              A little break from the books ☕
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [cartLoaded, setCartLoaded] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    const restored: Record<string, number> = {};
+    try {
+      const saved = window.localStorage.getItem("book-agent-cart-v1");
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          for (const product of PRODUCTS) {
+            const quantity = (parsed as Record<string, unknown>)[product.id];
+            if (typeof quantity === "number" && Number.isInteger(quantity) && quantity > 0) {
+              restored[product.id] = Math.min(quantity, 99);
+            }
+          }
+        }
+      }
+    } catch {
+      // Ignore corrupted or unavailable browser storage.
+    }
+
+    const timer = window.setTimeout(() => {
+      setCart(restored);
+      setCartLoaded(true);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!cartLoaded) return;
+    try {
+      window.localStorage.setItem("book-agent-cart-v1", JSON.stringify(cart));
+    } catch {
+      // Cart remains usable for the current session if storage is unavailable.
+    }
+  }, [cart, cartLoaded]);
+  const [preview, setPreview] = useState<Product | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [mobileMenu, setMobileMenu] = useState(false);
+
+  const cartItems = useMemo(
+    () => PRODUCTS.filter((p) => (cart[p.id] || 0) > 0),
+    [cart],
+  );
+
+  const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
+  const bundleCount = Math.min(...PRODUCTS.map((p) => cart[p.id] || 0));
+  const cartTotal =
+    bundleCount * 159 +
+    PRODUCTS.reduce(
+      (sum, p) => sum + p.price * Math.max(0, (cart[p.id] || 0) - bundleCount),
+      0,
+    );
+  const individualTotal = PRODUCTS.reduce(
+    (sum, p) => sum + p.price * (cart[p.id] || 0),
+    0,
+  );
+  const bundleSavings = Math.max(0, individualTotal - cartTotal);
+
+  function add(id: string) {
+    setCart((old) => ({ ...old, [id]: (old[id] || 0) + 1 }));
+    setCartOpen(true);
+  }
+
+  function changeQty(id: string, delta: number) {
+    setCart((old) => {
+      const next = { ...old };
+      const qty = (next[id] || 0) + delta;
+      if (qty <= 0) delete next[id];
+      else next[id] = qty;
+      return next;
+    });
+  }
+
+  function addBundle() {
+    setCart((old) => {
+      const next = { ...old };
+      for (const product of PRODUCTS) {
+        next[product.id] = Math.min(99, (next[product.id] || 0) + 1);
+      }
+      return next;
+    });
+    setCartOpen(true);
+  }
+
+  const navLinks = [
+    ["Study kit", "#inside"],
+    ["What's inside", "#inside"],
+    ["How it works", "#how-it-works"],
+    ["FAQs", "#faq"],
+  ];
+
+  return (
+    <main className="min-h-screen overflow-x-clip min-[1280px]:pr-[280px]">
+      {/* CLASS10_MEME_RAIL: real social meme posts, never video embeds */}
+      <aside
+        aria-label="The Study Break Club"
+        className="hidden min-[1280px]:block fixed z-30 top-24 right-4 w-[250px] max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-[#e3d6c6] bg-[#fff7ec] p-3 shadow-[0_16px_40px_rgba(59,16,35,.16)]"
+      >
+        <div className="mb-3 border-b border-[#e3d6c6] pb-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#8b4560]">The Study Break Club ☕</p>
+          <p className="mt-1 text-[10px] leading-4 text-[#765e68]">Board stress? Take five. 😂</p>
+        </div>
+        <div className="min-w-0 overflow-hidden [&_.twitter-tweet]:!my-2 [&_.twitter-tweet]:!mx-auto">
+          {renderClass10Memes()}
+        </div>
+        <p className="mt-2 text-center text-[9px] text-[#8b727a]">Tiny break. Big comeback. ✨</p>
+      </aside>
+
+      <div className="min-[1280px]:hidden">
+        <button
+          type="button"
+          onClick={() => setShowMemeDrawer(true)}
+          aria-label="Open The Study Break Club"
+          className="fixed bottom-5 right-4 z-[70] flex h-12 items-center gap-2 rounded-full border border-[#d9bc98] bg-[#fffdf8] px-4 text-xs font-bold text-[#6e1f3d] shadow-lg"
+        >
+          ☕ Study break
+        </button>
+
+        {showMemeDrawer && (
+          <div
+            className="fixed inset-0 z-[80] bg-[#1b0b12]/45 p-3"
+            onClick={() => setShowMemeDrawer(false)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="The Study Break Club"
+              className="absolute bottom-3 right-3 flex max-h-[78dvh] w-[min(92vw,360px)] flex-col overflow-hidden rounded-2xl border border-[#e3d6c6] bg-[#fffdf8] shadow-2xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-[#e3d6c6] p-4">
+                <div>
+                  <p className="text-sm font-bold text-[#3b1023]">The Study Break Club ☕</p>
+                  <p className="mt-1 text-[10px] text-[#765e68]">Board stress? Take five. 😂</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowMemeDrawer(false)}
+                  aria-label="Close Study Break Club"
+                  className="rounded-full border border-[#e3d6c6] px-3 py-2 text-xs font-bold text-[#6e1f3d]"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto p-3 [&_.twitter-tweet]:!mx-auto">
+                {renderClass10Memes()}
+              </div>
+              <p className="border-t border-[#e3d6c6] p-2 text-center text-[9px] text-[#8b727a]">
+                Tiny break. Big comeback. ✨
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Announcement */}
+      <div className="bg-[#3b1023] px-4 py-2 text-center text-[11px] font-semibold tracking-wide text-[#f5dfc1] sm:text-xs">
+        ✦ BOARD SEASON IS SERIOUS. YOUR STUDY BREAKS DON&apos;T HAVE TO BE. &nbsp;
+        <a href="#study-kit" className="underline underline-offset-4">Meet your study sidekick</a>
+      </div>
+
+      {/* Navigation */}
+      <header className="sticky top-0 z-40 border-b border-[#e3d6c6] bg-[#f7f2ea]/95 backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+          <a href="#" className="flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6e1f3d] text-[#f4d9b7] shadow-sm">
+              <BookOpen size={21} strokeWidth={1.8} />
+            </span>
+            <span>
+              <span className="block font-serif text-[22px] font-bold leading-none tracking-tight text-[#3b1023]">book agent<span className="text-[#a77a51]">.</span></span>
+              <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[.19em] text-[#8b727a]">Your study sidekick</span>
+            </span>
+          </a>
+
+          <nav className="hidden items-center gap-8 lg:flex">
+            {navLinks.map(([label, href]) => (
+              <a key={href} href={href} className="text-[13px] font-semibold text-[#765e68] transition hover:text-[#6e1f3d]">{label}</a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setCartOpen(true)}
+              aria-label={`Open cart, ${cartCount} items`}
+              className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#e3d6c6] bg-white text-[#3b1023] transition hover:border-[#6e1f3d]"
+            >
+              <ShoppingBag size={19} />
+              {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6e1f3d] px-1 text-[10px] font-bold text-white">{cartCount}</span>}
+            </button>
+            <a href="/study-material" className="hidden rounded-full border border-[#e3d6c6] bg-white/70 px-4 py-3 text-xs font-bold text-[#6e1f3d] md:inline-flex">Study materials</a>
+            <a href="/login" className="hidden rounded-full border border-[#e3d6c6] bg-white/70 px-4 py-3 text-xs font-bold text-[#6e1f3d] transition hover:border-[#6e1f3d] sm:inline-flex">Sign in</a>
+            <a href="#study-kit" className="hidden rounded-full bg-[#6e1f3d] px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#3b1023] sm:inline-flex">
+              Get the kit <ArrowUpRight size={14} className="ml-2" />
+            </a>
+            <button onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e3d6c6] lg:hidden">
+              {mobileMenu ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
+        </div>
+        <AnimatePresence>
+          {mobileMenu && (
+            <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-[#e3d6c6] bg-[#fffdf8] px-6 lg:hidden">
+              <div className="flex flex-col gap-4 py-5">
+                {navLinks.map(([label, href]) => <a onClick={() => setMobileMenu(false)} key={href} href={href} className="text-sm font-semibold text-[#6e1f3d]">{label}</a>)}
+                <a onClick={() => setMobileMenu(false)} href="/login" className="text-sm font-bold text-[#6e1f3d]">Sign in / Create account</a>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Hero */}
+      <section className="hero-glow paper-grid relative">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.05fr_.95fr] lg:pb-28 lg:pt-24">
+          <div className="animate-fade-up relative z-10">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9bc98] bg-white/70 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#6e1f3d] sm:text-[11px]">
+              <Sparkles size={14} /> CBSE CLASS 10 · BOARD PREP, REIMAGINED
+            </div>
+            <h1 className="max-w-2xl text-[clamp(3.1rem,7vw,6.3rem)] font-semibold leading-[.99] tracking-[-.045em] text-[#351322]">
+              Boards are coming.<br />
+              <span className="italic text-[#8b4560]">Panic is optional.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-8 text-[#765e68] sm:text-lg">
+              10 Years of PYQs, Most Repeated Topics, Important Questions & a Board Exam Guide — one organised kit for smarter Class 10 preparation.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <button onClick={addBundle} className="group inline-flex items-center rounded-full bg-[#6e1f3d] px-7 py-4 text-sm font-bold text-white shadow-[0_12px_28px_#6e1f3d30] transition hover:-translate-y-1 hover:bg-[#3b1023]">
+                Get your study kit <ArrowUpRight size={17} className="ml-3 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+              <a href="#inside" className="inline-flex items-center rounded-full border border-[#d6c5b4] bg-white/70 px-6 py-4 text-sm font-bold text-[#4a2936] transition hover:border-[#6e1f3d]">
+                Explore what&apos;s inside <ArrowDown size={15} className="ml-2" />
+              </a>
+            </div>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-[#765e68]">
+              <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#286746]" /> Digital access after verified payment</span>
+              <span className="flex items-center gap-2"><FileText size={16} className="text-[#6e1f3d]" /> Four focused resources</span>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[650px] lg:ml-auto">
+            <div className="absolute -inset-5 rounded-[36px] bg-[#d9bc98]/35 blur-2xl" />
+            <div className="relative h-[340px] overflow-hidden rounded-[28px] border-[7px] border-[#fff8ee] shadow-[0_24px_65px_rgba(59,16,35,.20)] sm:h-[430px] lg:h-[470px]">
+              <Image src="/book-agent/hero-student.jpg" alt="Students learning together in a bright classroom" fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#351322]/65 via-transparent to-[#351322]/10" />
+              <div className="absolute left-5 top-5 rounded-full border border-white/40 bg-[#fff8ee]/90 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#6e1f3d] shadow-lg">Study smart. Score high.</div>
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+                <div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#f3d8b7]">The Class 10 collection</p><p className="mt-1 font-serif text-3xl font-bold leading-none text-white sm:text-4xl">Your study sidekick.</p></div>
+                <div className="shrink-0 rounded-2xl bg-[#fff8ee] px-4 py-3 text-center shadow-xl"><p className="text-[9px] font-bold uppercase tracking-widest text-[#8b4560]">Complete kit</p><p className="font-serif text-2xl font-bold text-[#3b1023]">₹159</p></div>
+              </div>
+            </div>
+            <div className="absolute -bottom-5 -left-2 rounded-2xl border border-[#e3d6c6] bg-[#fffdf8] px-4 py-3 shadow-xl sm:-left-7"><p className="text-xs font-bold text-[#3b1023]">Four resources. One kit. ✨</p><p className="mt-1 text-[10px] text-[#765e68]">Less chaos, more clarity.</p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick trust strip */}
+      <section className="hidden border-y border-[#e3d6c6] bg-[#fffdf8]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 py-7 sm:px-8 md:grid-cols-4">
+          {[
+            [BookOpen, "4 focused resources", "Everything in one place"],
+            [Target, "Chapter-wise", "Find what to revise"],
+            [Clock3, "Study smarter", "Make revision count"],
+            [LockKeyhole, "Digital access", "Your account library"],
+          ].map(([Icon, title, sub], i) => {
+            const I = Icon as typeof BookOpen;
+            return <div key={i} className="flex items-center gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f4eade] text-[#6e1f3d]"><I size={19}/></span><span><b className="block text-xs text-[#3b1023] sm:text-sm">{title as string}</b><small className="text-[10px] text-[#8b727a] sm:text-xs">{sub as string}</small></span></div>;
+          })}
+        </div>
+      </section>
+
+      {/* Problem / relatable section */}
+      <section className="hidden mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8b4560]">A familiar situation?</span>
+            <h2 className="mt-4 text-4xl font-semibold leading-tight text-[#351322] sm:text-5xl">The syllabus is long.<br/><i>The day is not.</i></h2>
+            <p className="mt-5 max-w-sm text-sm leading-7 text-[#765e68]">We get it. Between school, tuition, notes and revision, figuring out what to study next can become a whole separate subject.</p>
+            <div className="mt-7 inline-flex rounded-full border border-[#d9bc98] bg-[#fffdf8] px-4 py-2 text-xs font-semibold text-[#6e1f3d]">Introducing: organised preparation ✦</div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              ["Syllabus dekhkar confidence logout ho gaya?", "We organise your resources chapter-wise.", "😵‍💫"],
+              ["10 saal ke papers ka kya scene hai?", "Find PYQ practice in one focused collection.", "📚"],
+              ["Important topics samajh nahi aa rahe?", "Use topic priorities as a revision aid.", "🧐"],
+              ["Exam se pehle revision ka kya scene?", "Follow a practical revision planner.", "⏳"],
+            ].map(([q, a, emoji]) => (
+              <motion.div whileHover={{y:-4}} key={q} className="rounded-2xl border border-[#e3d6c6] bg-[#fffdf8] p-5 shadow-[0_8px_25px_#3b102308]">
+                <span className="text-2xl">{emoji}</span>
+                <h3 className="mt-4 text-lg font-semibold text-[#3b1023]">{q}</h3>
+                <p className="mt-2 text-xs leading-6 text-[#765e68]">{a}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="inside" className="scroll-mt-24 bg-[#fff1e3] py-8 sm:py-10">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8b4560]">The study collection</span>
+              <h2 className="mt-3 text-4xl font-semibold text-[#351322] sm:text-5xl">Your Study Kit</h2>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-[#765e68]">Four powerful resources. One winning combo.</p>
+            </div>
+            <span className="rounded-full border border-[#d2c1ae] bg-[#f7f2ea] px-4 py-2 text-xs font-semibold text-[#6e1f3d]">THE COMPLETE COLLECTION · 04 PDFs</span>
+          </div>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {PRODUCTS.map((product, i) => {
+              const Icon = product.icon;
+              return (
+                <motion.article key={product.id} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{delay:i*.07}} className="group flex flex-col overflow-hidden rounded-[22px] border border-[#e7c8a9] bg-[#fffaf3] shadow-[0_8px_22px_rgba(59,16,35,.09)] transition hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(59,16,35,.14)]">
+                  <div className="relative m-2 mb-0 flex h-[185px] items-center justify-center overflow-hidden rounded-[16px] p-4 sm:h-[205px]" style={{background:product.gradient}}>
+                    <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full border border-white/15"/>
+                    <div className="absolute -bottom-12 -left-8 h-44 w-44 rounded-full border border-white/10"/>
+                    <div className="relative h-[175px] w-[130px] rotate-[-4deg] border border-white/30 p-4 shadow-2xl transition duration-500 group-hover:rotate-0 group-hover:scale-105" style={{background:"linear-gradient(145deg,#ffffff16,#00000020)"}}>
+                      <span className="text-[8px] font-bold tracking-[.15em]" style={{color:product.accent}}>BOOK AGENT · {product.number}</span>
+                      <div className="mt-7 font-serif text-[26px] leading-[.95] text-white">{product.title.split(" ").slice(0,2).join(" ")}<br/><i>{product.title.split(" ").slice(2).join(" ")}</i></div>
+                      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between border-t border-white/30 pt-2">
+                        <span className="text-[7px] tracking-widest text-white/75">CLASS X · CBSE</span>
+                        <Icon size={17} style={{color:product.accent}}/>
+                      </div>
+                    </div>
+                    <span className="absolute left-4 top-4 rounded-full bg-white/15 px-2.5 py-1 text-[8px] font-bold tracking-widest text-white backdrop-blur">{product.label}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <span className="text-[10px] font-bold uppercase tracking-[.13em] text-[#a17b58]">{product.pages}</span>
+                    <h3 className="mt-2 font-serif text-[25px] font-semibold leading-tight text-[#3b1023]">{product.title}</h3>
+                    <p className="mt-2 text-xs leading-6 text-[#765e68]">{product.description}</p>
+                    <div className="mt-4 flex items-center justify-between border-t border-[#eee5d9] pt-4">
+                      <span className="font-serif text-2xl font-bold text-[#3b1023]">{money(product.price)}</span>
+                      <button onClick={() => setPreview(product)} className="text-xs font-bold text-[#6e1f3d] underline underline-offset-4">Preview PDF</button>
+                    </div>
+                    <button onClick={() => add(product.id)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#6e1f3d] py-3 text-xs font-bold text-white transition hover:bg-[#3b1023]">
+                      <Plus size={15}/> Add to cart
+                    </button>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+          <p className="mt-5 text-center text-[10px] text-[#8b727a]">Product previews shown here are illustrative layouts. Final PDF content must be reviewed and uploaded before sales begin.</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-10 pt-5 sm:px-8">
+        <div className="grid grid-cols-2 gap-4 rounded-full bg-[#f5dfc8] px-5 py-5 text-center sm:grid-cols-4 sm:gap-2 sm:px-7">
+          {[[ShieldCheck,"Secure Payments"],[Zap,"Instant Access"],[Heart,"Dedicated Support"],[BookOpen,"Made for Students"]].map(([Icon,label],i)=>{const I=Icon as typeof ShieldCheck;return <div key={i} className="flex items-center justify-center gap-2 text-[10px] font-bold text-[#4b2635] sm:text-xs"><I size={18} className="shrink-0 text-[#6e1f3d]"/>{label as string}</div>;})}
+        </div>
+      </section>
+
+      {/* Bundle pricing */}
+      <section id="study-kit" className="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-[#3b1023] shadow-[0_25px_70px_#3b102330]">
+          <div className="grid lg:grid-cols-[1.1fr_.9fr]">
+            <div className="relative overflow-hidden p-8 sm:p-12 lg:p-14">
+              <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10"/>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#d9bc9860] bg-white/5 px-3 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#e9cfad]"><Sparkles size={13}/> The complete study kit</span>
+              <h2 className="mt-7 max-w-lg font-serif text-4xl font-semibold leading-tight text-[#fff8ed] sm:text-5xl">Your preparation deserves a little organisation.</h2>
+              <p className="mt-5 max-w-md text-sm leading-7 text-[#ead9ce]/75">Four carefully structured resources to help you practise, revise and plan — without searching ten different folders.</p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                {PRODUCTS.map(p=><div key={p.id} className="flex items-center gap-2 text-xs text-[#f5e6d7]"><Check size={15} className="text-[#d9bc98]"/>{p.title}</div>)}
+              </div>
+              <p className="mt-9 text-[10px] text-[#d9bc98]/70">No guaranteed questions. No magic shortcuts. Just organised preparation.</p>
+            </div>
+            <div className="flex flex-col justify-center border-t border-white/10 bg-white/[.05] p-8 sm:p-12 lg:border-l lg:border-t-0 lg:p-14">
+              <span className="text-xs font-semibold uppercase tracking-[.16em] text-[#d9bc98]">Launch bundle price</span>
+              <div className="mt-3 flex items-end gap-3">
+                <span className="font-serif text-6xl font-bold text-white">₹159</span>
+                <span className="pb-2 text-xs text-[#ead9ce]/60">one-time purchase</span>
+              </div>
+              <p className="mt-3 text-xs leading-6 text-[#ead9ce]/70">All four digital resources in one bundle. No subscription.</p>
+              <button onClick={addBundle} className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-[#d9bc98] px-6 py-4 text-sm font-bold text-[#3b1023] transition hover:bg-[#f0d9bb]">
+                Get the complete kit <ArrowRight size={17}/>
+              </button>
+              <div className="mt-5 flex items-center justify-center gap-2 text-[10px] text-[#ead9ce]/60"><ShieldCheck size={14}/> Secure payment integration will be enabled before launch</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why us */}
+      <section className="border-y border-[#e3d6c6] bg-[#fffdf8] py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8b4560]">Why Book Agent?</span>
+            <h2 className="mt-3 text-4xl font-semibold text-[#351322] sm:text-5xl">Less hunting. More learning.</h2>
+            <p className="mt-4 text-sm leading-7 text-[#765e68]">A simple study companion should make preparation feel more organised, not more complicated.</p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              [Target,"Chapter-wise clarity","Find resources by chapter instead of digging through scattered files."],
+              [Clock3,"Revision-friendly","Use focused collections to plan what you practise and revise."],
+              [Heart,"Student-first design","Readable layouts and simple explanations, without unnecessary clutter."],
+              [ShieldCheck,"Honest preparation","No fake predictions, guaranteed marks or made-up exam claims."],
+            ].map(([Icon,title,desc],i)=>{
+              const I=Icon as typeof Target;
+              return <div key={i} className="text-center"><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f4eade] text-[#6e1f3d]"><I size={24}/></span><h3 className="mt-5 text-xl font-semibold text-[#3b1023]">{title as string}</h3><p className="mt-2 text-xs leading-6 text-[#765e68]">{desc as string}</p></div>;
+            })}
+          </div>
+        </div>
+      </section>
+
+
+      {/* How it works */}
+      <section id="how-it-works" className="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div><span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8b4560]">The simple process</span><h2 className="mt-3 text-4xl font-semibold text-[#351322] sm:text-5xl">Four steps. Zero drama.</h2></div>
+            <p className="max-w-xs text-xs leading-6 text-[#765e68]">The intended purchase journey, from account creation to your digital study library.</p>
+          </div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["01","Create your account","Set up your student account."],
+              ["02","Choose your study kit","Explore the four resources and bundle."],
+              ["03","Complete secure payment","Payment is verified by the server."],
+              ["04","Access your PDFs","Your eligible purchases appear in your library."],
+            ].map(([n,t,d],i)=><div key={n} className="relative rounded-2xl border border-[#e3d6c6] bg-[#fffdf8] p-6"><span className="font-serif text-4xl text-[#d9bc98]">{n}</span><h3 className="mt-5 text-xl font-semibold text-[#3b1023]">{t}</h3><p className="mt-2 text-xs leading-6 text-[#765e68]">{d}</p>{i!==3&&<ArrowRight className="absolute right-5 top-8 hidden text-[#c3a17e] lg:block" size={18}/>}</div>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Honest testimonials placeholder */}
+      <section className="bg-[#eee5d9] px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-dashed border-[#c8b6a4] bg-[#f7f2ea] p-8 text-center sm:p-12">
+          <span className="inline-flex rounded-full border border-[#d9bc98] bg-white/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6e1f3d]">Community feedback</span>
+          <h2 className="mt-4 font-serif text-3xl font-semibold text-[#3b1023]">Real reviews. No made-up stars.</h2>
+          <p className="mx-auto mt-3 max-w-lg text-xs leading-6 text-[#765e68]">We won&apos;t invent student stories or ratings. This space is reserved for genuine feedback after real students have used the materials.</p>
+          <span className="mt-5 inline-flex rounded-full border border-[#d9bc98] px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#6e1f3d]">Reviews opening after launch</span>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.7fr_1.3fr]">
+          <div><span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8b4560]">Good questions</span><h2 className="mt-3 text-4xl font-semibold text-[#351322] sm:text-5xl">Before you ask your friend.</h2><p className="mt-5 max-w-sm text-sm leading-7 text-[#765e68]">Here are a few things you might want to know before choosing your study kit.</p><div className="mt-7 rounded-2xl bg-[#f0e5d8] p-5"><p className="font-serif text-xl italic text-[#6e1f3d]">“Doubt hai? Pooch lo. Guesswork already syllabus mein kaafi hai.”</p></div></div>
+          <div className="divide-y divide-[#e3d6c6] border-y border-[#e3d6c6]">
+            {FAQS.map((faq,i)=><div key={faq.q} className="py-5"><button onClick={()=>setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i} className="flex w-full items-center justify-between gap-5 text-left"><span className="text-sm font-semibold text-[#3b1023] sm:text-base">{faq.q}</span><ChevronDown size={18} className={`shrink-0 text-[#6e1f3d] transition-transform ${openFaq===i?"rotate-180":""}`}/></button><AnimatePresence>{openFaq===i&&<motion.p initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} className="overflow-hidden"><span className="block max-w-2xl pt-3 text-xs leading-7 text-[#765e68]">{faq.a}</span></motion.p>}</AnimatePresence></div>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#2a1520] px-5 pb-8 pt-14 text-[#f7f2ea] sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr]">
+          <div><div className="flex items-center gap-2.5"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d9bc98] text-[#3b1023]"><BookOpen size={21}/></span><span className="font-serif text-2xl font-bold">book agent.</span></div><p className="mt-5 max-w-sm text-xs leading-7 text-[#e7d7d0]/65">A student-friendly study companion for more organised Class 10 board preparation. Less panic. More preparation.</p></div>
+          <div><h3 className="text-xs font-bold uppercase tracking-widest text-[#d9bc98]">Explore</h3><div className="mt-5 flex flex-col gap-3 text-xs text-[#f7f2ea]/75"><a href="#inside" className="hover:text-white">Study material</a><a href="#study-kit" className="hover:text-white">Pricing</a><a href="#how-it-works" className="hover:text-white">How it works</a><a href="#faq" className="hover:text-white">FAQs</a></div></div>
+          <div><h3 className="text-xs font-bold uppercase tracking-widest text-[#d9bc98]">Information</h3><div className="mt-5 flex flex-col gap-3 text-xs text-[#f7f2ea]/75"><span>About Book Agent</span><span>Contact & support</span><span>Privacy policy · Coming soon</span><span>Terms · Coming soon</span><span>Refund policy · Coming soon</span></div></div>
+        </div>
+        <div className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-[10px] text-[#f7f2ea]/45"><span>© 2026 Book Agent. All rights reserved.</span><span>Made for students, with a little less panic.</span></div>
+        <p className="mx-auto mt-4 max-w-7xl text-[9px] leading-5 text-[#f7f2ea]/35">Book Agent is an independent study-material platform and is not affiliated with CBSE. Study resources are for preparation support only. No future examination questions or marks are guaranteed.</p>
+      </footer>
+
+      {/* Cart drawer */}
+      <AnimatePresence>
+        {cartOpen && (
+          <>
+            <motion.button aria-label="Close cart overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setCartOpen(false)} className="fixed inset-0 z-50 cursor-default bg-[#1b0b12]/55 backdrop-blur-[2px]"/>
+            <motion.aside initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}} transition={{type:"spring",damping:28,stiffness:260}} role="dialog" aria-modal="true" aria-label="Shopping cart" className="fixed right-0 top-0 z-[51] flex h-full w-full max-w-md flex-col bg-[#fffdf8] shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[#e3d6c6] px-6 py-5"><div><h2 className="font-serif text-2xl font-semibold text-[#3b1023]">Your study cart</h2><p className="text-[10px] text-[#8b727a]">{cartCount} item{cartCount===1?"":"s"} · Preparation loading...</p></div><button onClick={()=>setCartOpen(false)} aria-label="Close cart" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e3d6c6]"><X size={18}/></button></div>
+              <div className="flex-1 overflow-y-auto px-6 py-5">
+                {cartItems.length===0?<div className="flex h-full flex-col items-center justify-center text-center"><span className="text-5xl">🛒</span><h3 className="mt-5 font-serif text-2xl text-[#3b1023]">Cart bhi khaali?</h3><p className="mt-2 max-w-[240px] text-xs leading-6 text-[#765e68]">Preparation ka syllabus toh pending hai. Chalo, ek resource se start karte hain.</p><button onClick={()=>setCartOpen(false)} className="mt-6 rounded-full bg-[#6e1f3d] px-6 py-3 text-xs font-bold text-white">Explore study kit</button></div>:<div className="space-y-4">{cartItems.map(p=><div key={p.id} className="flex gap-4 border-b border-[#eee5d9] pb-4"><div className="flex h-20 w-16 shrink-0 items-center justify-center rounded-lg p-2 text-center font-serif text-sm text-white" style={{background:p.gradient}}>{p.title}</div><div className="min-w-0 flex-1"><h3 className="text-sm font-bold text-[#3b1023]">{p.title}</h3><p className="mt-1 text-xs text-[#765e68]">{money(p.price)}</p><div className="mt-3 inline-flex items-center gap-3 rounded-full border border-[#e3d6c6] px-2 py-1"><button onClick={()=>changeQty(p.id,-1)} aria-label={`Remove one ${p.title}`}><Minus size={13}/></button><span className="min-w-4 text-center text-xs font-bold">{cart[p.id]}</span><button onClick={()=>changeQty(p.id,1)} aria-label={`Add one ${p.title}`}><Plus size={13}/></button></div></div><span className="text-sm font-bold text-[#3b1023]">{money(p.price*cart[p.id])}</span></div>)}</div>}
+              </div>
+              {cartItems.length>0&&<div className="border-t border-[#e3d6c6] bg-[#f7f2ea] p-6"><div className="flex justify-between text-sm"><span className="text-[#765e68]">Subtotal</span><b className="text-[#3b1023]">{money(cartTotal)}</b></div>{bundleSavings > 0 && <p className="mt-2 text-[11px] font-semibold text-[#286746]">Bundle pricing applied · You save {money(bundleSavings)}</p>}<p className="mt-2 text-[10px] leading-5 text-[#8b727a]">Taxes, if applicable, will be shown before payment. Continue to the study catalogue to confirm available products and checkout prices.</p><button onClick={()=>{router.push("/study-material")}} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#6e1f3d] px-6 py-4 text-sm font-bold text-white hover:bg-[#54152e]" title="Continue to secure checkout">Continue to secure checkout <ArrowRight size={15}/></button><p className="mt-3 text-center text-[9px] text-[#8b727a]">Secure checkout is available through the study catalogue.</p></div>}
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* Product preview modal */}
+      <AnimatePresence>
+        {preview&&(
+          <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="fixed inset-0 z-[60] flex items-center justify-center bg-[#1b0b12]/65 p-4 backdrop-blur-sm" onClick={()=>setPreview(null)}>
+            <motion.div initial={{opacity:0,y:20,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:10}} onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label={`${preview.title} preview`} className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#fffdf8] p-6 shadow-2xl sm:p-8">
+              <div className="flex items-start justify-between gap-4"><div><span className="text-[10px] font-bold uppercase tracking-widest text-[#a17b58]">PDF preview · {preview.number}</span><h2 className="mt-2 font-serif text-3xl font-semibold text-[#3b1023]">{preview.title}</h2><p className="mt-2 text-xs text-[#765e68]">{preview.short}</p></div><button onClick={()=>setPreview(null)} aria-label="Close preview" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e3d6c6]"><X size={17}/></button></div>
+              <div className="mt-6 rounded-xl p-5 text-white" style={{background:preview.gradient}}><span className="text-[9px] font-bold tracking-widest text-white/70">BOOK AGENT · SAMPLE CONTENT</span><h3 className="mt-6 font-serif text-3xl">{preview.title}</h3><p className="mt-3 text-xs leading-6 text-white/75">{preview.description}</p><span className="mt-6 block border-t border-white/20 pt-3 text-[9px] tracking-widest text-white/60">CLASS X · CBSE PREPARATION</span></div>
+              <h3 className="mt-6 text-sm font-bold text-[#3b1023]">What&apos;s planned inside</h3><ul className="mt-3 space-y-3">{preview.details.map(d=><li key={d} className="flex gap-2 text-xs text-[#765e68]"><Check size={15} className="shrink-0 text-[#286746]"/>{d}</li>)}</ul>
+              <div className="mt-6 rounded-xl border border-[#e3d6c6] bg-[#f7f2ea] p-4"><span className="text-[9px] font-bold uppercase tracking-widest text-[#8b4560]">Sample guidance · illustrative</span>{preview.sample.map((s,i)=><p key={i} className="mt-2 text-xs leading-6 text-[#765e68]">{i+1}. {s}</p>)}</div>
+              <p className="mt-4 text-[10px] leading-5 text-[#8b727a]">This is an illustrative preview, not the final downloadable PDF. Final material must be completed and quality-checked before publication.</p>
+              <div className="mt-6 flex items-center justify-between"><b className="font-serif text-2xl text-[#3b1023]">{money(preview.price)}</b><button onClick={()=>{add(preview.id);setPreview(null)}} className="rounded-full bg-[#6e1f3d] px-6 py-3 text-xs font-bold text-white">Add to cart <ArrowRight size={14} className="ml-2 inline"/></button></div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </main>
+  );
+}

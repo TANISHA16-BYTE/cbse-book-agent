@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <rect width="600" height="600" fill="#1b1518"/>
+  <!-- Panel 1: Padme asking -->
+  <g transform="translate(10, 10)">
+    <rect width="285" height="285" rx="16" fill="#31222b" stroke="#6e1f3d" stroke-width="3"/>
+    <!-- Face / character stylization -->
+    <circle cx="142" cy="120" r="55" fill="#fcdbb2"/>
+    <path d="M95 105 Q142 50 190 105" fill="#65351a"/>
+    <ellipse cx="122" cy="115" rx="6" ry="8" fill="#3b1023"/>
+    <ellipse cx="162" cy="115" rx="6" ry="8" fill="#3b1023"/>
+    <path d="M130 145 Q142 155 155 145" stroke="#a25740" stroke-width="3" fill="none"/>
+    <rect x="15" y="210" width="255" height="65" rx="8" fill="#000000dd"/>
+    <text x="142" y="235" fill="#fff" font-family="Impact, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">“BHAI BOARDS KA SAMPLE</text>
+    <text x="142" y="255" fill="#ffd166" font-family="Impact, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">PAPER SOLVE KAR LIYA NA?”</text>
+  </g>
+  <!-- Panel 2: Anakin smiling -->
+  <g transform="translate(305, 10)">
+    <rect width="285" height="285" rx="16" fill="#241a2a" stroke="#482740" stroke-width="3"/>
+    <circle cx="142" cy="120" r="55" fill="#fcdbb2"/>
+    <path d="M90 100 Q142 45 195 90" fill="#4a2e1b"/>
+    <ellipse cx="122" cy="118" rx="7" ry="5" fill="#1b253b"/>
+    <ellipse cx="162" cy="118" rx="7" ry="5" fill="#1b253b"/>
+    <!-- Smirk -->
+    <path d="M125 145 Q145 160 160 138" stroke="#8c4730" stroke-width="4" fill="none"/>
+    <rect x="15" y="215" width="255" height="55" rx="8" fill="#000000dd"/>
+    <text x="142" y="248" fill="#fff" font-family="Impact, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">😏 (Smiles in zero preparation)</text>
+  </g>
+  <!-- Panel 3: Padme concerned -->
+  <g transform="translate(10, 305)">
+    <rect width="285" height="285" rx="16" fill="#31222b" stroke="#6e1f3d" stroke-width="3"/>
+    <circle cx="142" cy="120" r="55" fill="#fcdbb2"/>
+    <path d="M95 105 Q142 50 190 105" fill="#65351a"/>
+    <ellipse cx="120" cy="115" rx="8" ry="10" fill="#3b1023"/>
+    <ellipse cx="164" cy="115" rx="8" ry="10" fill="#3b1023"/>
+    <path d="M130 152 Q142 142 155 152" stroke="#a25740" stroke-width="4" fill="none"/>
+    <rect x="15" y="215" width="255" height="55" rx="8" fill="#000000dd"/>
+    <text x="142" y="248" fill="#ffd166" font-family="Impact, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">“...KAR LIYA NA?”</text>
+  </g>
+  <!-- Panel 4: Anakin stare -->
+  <g transform="translate(305, 305)">
+    <rect width="285" height="285" rx="16" fill="#1e131d" stroke="#6e1f3d" stroke-width="3"/>
+    <circle cx="142" cy="120" r="55" fill="#e2c09c"/>
+    <path d="M90 100 Q142 45 195 90" fill="#382012"/>
+    <ellipse cx="122" cy="122" rx="7" ry="4" fill="#a42828"/>
+    <ellipse cx="162" cy="122" rx="7" ry="4" fill="#a42828"/>
+    <line x1="125" y1="150" x2="160" y2="150" stroke="#6e2d1d" stroke-width="4"/>
+    <rect x="15" y="215" width="255" height="55" rx="8" fill="#000000dd"/>
+    <text x="142" y="248" fill="#ff4d4d" font-family="Impact, sans-serif" font-size="15" text-anchor="middle" font-weight="bold">“BOOK AGENT KHOL RAHA HU”</text>
+  </g>
+</svg>

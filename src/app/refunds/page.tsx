@@ -1,0 +1,5 @@
+import Link from "next/link";
+export const metadata = { title: "Refund Policy | Book Agent" };
+export default function RefundsPage() {
+  return <main className="min-h-screen bg-[#f7f2ea] px-5 py-12"><article className="mx-auto max-w-3xl rounded-3xl bg-[#fffdf8] p-8"><Link href="/" className="text-sm font-bold text-[#6e1f3d]">← Book Agent</Link><h1 className="mt-8 font-serif text-4xl text-[#3b1023]">Refund & Payment Support</h1><p className="mt-3 text-xs text-[#8b727a]">Draft — final terms must be checked against applicable Indian consumer law.</p><div className="mt-8 space-y-5 text-sm leading-7 text-[#765e68]"><p>If payment is pending or failed, digital downloads remain locked. If money is debited but the order is not confirmed, contact support with the order reference and payment-provider transaction reference.</p><p>The business operator must publish the applicable digital-product cancellation window, duplicate-payment process, defective-file replacement process and refund timelines before accepting public orders.</p><p>Never share card PINs, UPI PINs, passwords or OTPs with support staff.</p></div></article></main>;
+}
