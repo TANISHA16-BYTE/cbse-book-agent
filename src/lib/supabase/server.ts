@@ -1,13 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-export async function createSupabaseServerClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const FALLBACK_SUPABASE_URL = "https://qfjophrvndhtlpahheuo.supabase.co";
+const FALLBACK_SUPABASE_ANON_KEY = "sb_publishable_uM0KCPWArq6BJAnbs7OoJQ_iDvXpIdU";
 
-  if (!url || !key) {
-    throw new Error("Supabase environment variables are not configured.");
-  }
+export async function createSupabaseServerClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || FALLBACK_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || FALLBACK_SUPABASE_ANON_KEY;
 
   const cookieStore = await cookies();
 

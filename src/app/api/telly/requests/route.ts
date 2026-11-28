@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, connection } from "next/server";
 import { db } from "@/lib/db";
 import { notifyTelly } from "@/lib/services/telly-service";
 
 export async function GET() {
+  await connection();
   const requests = db.getAllTellyRequests();
   return NextResponse.json({
     success: true,
